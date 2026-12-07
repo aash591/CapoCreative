@@ -10,7 +10,25 @@
     "wordmark": "assets/brand/capo-wordmark.png",
     "heroImage": "assets/brand/capo-newspaper-banner.png",
     "contactUrl": "https://thebetteragency.in/contact-us/",
-    "backgroundColor": "#f5f3ef"
+    "backgroundColor": "#f5f3ef",
+    "socialLinks": {
+      "instagram": {
+        "url": "https://www.instagram.com/capocreative.in?cnvx=b2k0MWh3ODJuazls",
+        "enabled": true
+      },
+      "facebook": {
+        "url": "https://www.facebook.com/share/151m6mq3df7/?mibextid=wwXIfr",
+        "enabled": true
+      },
+      "linkedin": {
+        "url": "https://www.linkedin.com/company/moxie-communication/",
+        "enabled": true
+      },
+      "youtube": {
+        "url": "",
+        "enabled": false
+      }
+    }
   },
   "services": [
     {
