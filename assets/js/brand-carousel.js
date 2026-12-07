@@ -5,10 +5,12 @@ function initBrandCarousel(section) {
   if(!scroller || !pages.length)return;
   const mobile=matchMedia('(max-width: 650px)');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  let timer,frame,index=0,visible=true,pointer=null,touching=false,keyboardFocus=false;
+  let timer,frame,index=0,visible=true,pointer=null,touching=false,keyboardFocus=false,selected=null,suppressClick=false;
   const stop=()=>clearTimeout(timer);
-  const clearColor=()=>{
-    for(const card of section.querySelectorAll('.client-brand.is-pressed'))card.classList.remove('is-pressed');
+  const selectLogo=card=>{
+    if(selected){selected.classList.remove('is-selected');selected.querySelector('.client-brand-logo-wrap').setAttribute('aria-pressed','false');}
+    selected=card;
+    if(selected){selected.classList.add('is-selected');selected.querySelector('.client-brand-logo-wrap').setAttribute('aria-pressed','true');}
   };
   function updateDots() {
     index=mobile.matches?Math.max(0,Math.min(pages.length-1,Math.round(scroller.scrollLeft/Math.max(1,scroller.clientWidth)))):0;
@@ -33,27 +35,29 @@ function initBrandCarousel(section) {
   },{passive:true});
   scroller.addEventListener('pointerdown',event=>{
     if(event.button!==undefined && event.button!==0)return;
-    pointer={id:event.pointerId,x:event.clientX,y:event.clientY};stop();clearColor();
-    if(event.pointerType!=='mouse')event.target.closest('.client-brand')?.classList.add('is-pressed');
+    pointer={id:event.pointerId,x:event.clientX,y:event.clientY};suppressClick=false;stop();
     // Leave the pointer uncaptured and do not preventDefault: the browser owns
     // the horizontal drag, momentum, snapping, and vertical page scrolling.
   },{passive:true});
   window.addEventListener('pointermove',event=>{
-    if(pointer?.id===event.pointerId && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>8)clearColor();
+    if(pointer?.id===event.pointerId && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>8)suppressClick=true;
   },{passive:true});
   const release=event=>{
     if(pointer && pointer.id!==event.pointerId)return;
-    pointer=null;clearColor();resume(5000);
+    if(event.type==='pointercancel')suppressClick=true;
+    pointer=null;resume(5000);
   };
   window.addEventListener('pointerup',release,{passive:true});
   window.addEventListener('pointercancel',release,{passive:true});
   scroller.addEventListener('touchstart',event=>{touching=event.touches.length>0;stop();},{passive:true});
-  const releaseTouch=event=>{touching=event.touches.length>0;if(!touching){pointer=null;clearColor();resume(5000);}};
+  const releaseTouch=event=>{touching=event.touches.length>0;if(!touching){pointer=null;resume(5000);}};
   window.addEventListener('touchend',releaseTouch,{passive:true});
   window.addEventListener('touchcancel',releaseTouch,{passive:true});
   section.addEventListener('click',event=>{
     const dot=event.target.closest('[data-brand-page]');
     if(dot){goTo(Number(dot.dataset.brandPage));resume(5000);}
+    const logo=event.target.closest('.client-brand-logo-wrap');
+    if(mobile.matches && logo && (!suppressClick || event.detail===0))selectLogo(logo.closest('.client-brand'));
   });
   scroller.addEventListener('keydown',event=>{
     if(!mobile.matches || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
@@ -66,10 +70,10 @@ function initBrandCarousel(section) {
   section.addEventListener('focusout',()=>{
     setTimeout(()=>{keyboardFocus=section.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');resume();},0);
   });
-  document.addEventListener('visibilitychange',()=>{clearColor();pointer=null;touching=false;resume();});
-  window.addEventListener('blur',()=>{pointer=null;touching=false;clearColor();stop();});
+  document.addEventListener('visibilitychange',()=>{pointer=null;touching=false;resume();});
+  window.addEventListener('blur',()=>{pointer=null;touching=false;stop();});
   window.addEventListener('focus',()=>resume());
-  mobile.addEventListener('change',()=>{clearColor();scroller.scrollLeft=0;updateDots();resume();});
+  mobile.addEventListener('change',()=>{selectLogo(null);scroller.scrollLeft=0;updateDots();resume();});
   reducedMotion.addEventListener('change',()=>resume());
   window.addEventListener('resize',()=>{updateDots();resume();},{passive:true});
   if(typeof IntersectionObserver!=='undefined'){
