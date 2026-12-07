@@ -9,7 +9,7 @@
     "logo": "assets/brand/capo-logo.png",
     "wordmark": "assets/brand/capo-wordmark.png",
     "heroImage": "assets/brand/capo-newspaper-banner.png",
-    "contactUrl": "https://thebetteragency.in/contact-us/",
+    "contactUrl": "https://wa.me/919605388716",
     "backgroundColor": "#f5f3ef",
     "socialLinks": {
       "instagram": {
@@ -27,6 +27,11 @@
       "youtube": {
         "url": "",
         "enabled": false
+      },
+      "whatsapp": {
+        "number": "919605388716",
+        "url": "https://wa.me/919605388716",
+        "enabled": true
       }
     }
   },
