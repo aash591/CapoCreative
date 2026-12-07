@@ -33,12 +33,12 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   flex-wrap: nowrap;
   gap: .15em;
 }
-.home-header-title-wrapper { width: 100%; }
-.home-header-title { width: max-content; max-width: 100%; margin-inline: auto; padding-inline: 0; }
+.home-header-title-wrapper { width: 100%; padding-inline: 8%; justify-content: flex-start; }
+.home-header-title { width: max-content; max-width: 100%; margin-inline: 0; padding-inline: 0; justify-content: flex-start; }
 .home-header-keywords {
-  width: 5.53em;
+  width: 6.35em;
   flex-shrink: 0;
-  animation: fit-rolling-word 26.4s cubic-bezier(.65, 0, .35, 1) infinite;
+  text-align: left;
   height: 1.15em;
   margin: 0;
   padding: 0;
@@ -72,22 +72,6 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   91.6667%, 98.11% { transform: translateY(-1100%); }
   100% { transform: translateY(-1200%); }
 }
-/* Match the visible word width so the complete headline stays centered. */
-@keyframes fit-rolling-word {
-  0%, 6.44% { width: 5.53em; }
-  8.3333%, 14.7733% { width: 3.953em; }
-  16.6667%, 23.1067% { width: 5.012em; }
-  25%, 31.44% { width: 2.879em; }
-  33.3333%, 39.7733% { width: 5.037em; }
-  41.6667%, 48.1067% { width: 4.973em; }
-  50%, 56.44% { width: 4.778em; }
-  58.3333%, 64.7733% { width: 6.235em; }
-  66.6667%, 73.1067% { width: 5.486em; }
-  75%, 81.44% { width: 5.513em; }
-  83.3333%, 89.7733% { width: 1.95em; }
-  91.6667%, 98.1067% { width: 3.782em; }
-  100% { width: 5.53em; }
-}
 .home-header-lines { z-index: 0; }
 .home-header-title .spanner {
   display: inline-flex;
@@ -98,12 +82,7 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   height: 1.15em;
   padding: 0;
 }
-.home-header-brand-logo {
-  display: block;
-  width: 2.5em;
-  height: 1em;
-  object-fit: contain;
-}
+.home-header-brand-name { font: inherit; line-height: inherit; }
 .home-header-connector {
   font: inherit;
   font-size: .6em;
@@ -197,14 +176,15 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 }
 @media (max-width: 700px) {
   .home-header { padding-top: 17rem; padding-bottom: 8rem; }
+  .home-header-title-wrapper { padding-inline: 5%; }
   .home-header-title {
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: .15em;
     font-size: 8.5vw;
-    max-width: calc(100% - 3.2rem);
+    max-width: 100%;
     white-space: nowrap;
   }
   .home-header-title .spanner { width: auto; padding: 0; font: inherit; }
