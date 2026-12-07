@@ -1,0 +1,300 @@
+/* Standalone behavior and accessibility. No JavaScript or build step required. */
+body {
+  font-family: Montserrat, "Montserrat Fallback", Arial, sans-serif;
+  background: var(--background-color-1);
+  overflow-x: clip;
+}
+html { scroll-behavior: smooth; }
+section, footer { scroll-margin-top: 11rem; }
+img { max-width: 100%; }
+a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #adadad;
+  outline-offset: 6px;
+}
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  transform: translateY(-200%);
+  background: #fff;
+  color: #101010;
+  padding: 1.5rem 2rem;
+  font-size: 1.6rem;
+  z-index: 10000;
+}
+.skip-link:focus { transform: none; }
+
+/* Pause on each word, then roll upward into the next one. */
+.home-header-title {
+  font-size: clamp(3rem, 7.5vw, 12rem);
+  height: auto;
+  line-height: 1.15;
+  padding-left: 0;
+  flex-wrap: nowrap;
+  gap: .15em;
+}
+.home-header-title-wrapper { width: 100%; }
+.home-header-title { width: max-content; max-width: 100%; margin-inline: auto; padding-inline: 0; }
+.home-header-keywords {
+  width: 5.53em;
+  flex-shrink: 0;
+  animation: fit-rolling-word 26.4s cubic-bezier(.65, 0, .35, 1) infinite;
+  height: 1.15em;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.home-header-keyword {
+  display: block;
+  flex: 0 0 1.15em;
+  width: 100%;
+  height: 1.15em;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  line-height: 1.15;
+  white-space: nowrap;
+  will-change: transform;
+  animation: cycle-words 26.4s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+@keyframes cycle-words {
+  0%, 6.44% { transform: translateY(0); }
+  8.3333%, 14.77% { transform: translateY(-100%); }
+  16.6667%, 23.11% { transform: translateY(-200%); }
+  25%, 31.44% { transform: translateY(-300%); }
+  33.3333%, 39.77% { transform: translateY(-400%); }
+  41.6667%, 48.11% { transform: translateY(-500%); }
+  50%, 56.44% { transform: translateY(-600%); }
+  58.3333%, 64.77% { transform: translateY(-700%); }
+  66.6667%, 73.11% { transform: translateY(-800%); }
+  75%, 81.44% { transform: translateY(-900%); }
+  83.3333%, 89.77% { transform: translateY(-1000%); }
+  91.6667%, 98.11% { transform: translateY(-1100%); }
+  100% { transform: translateY(-1200%); }
+}
+/* Match the visible word width so the complete headline stays centered. */
+@keyframes fit-rolling-word {
+  0%, 6.44% { width: 5.53em; }
+  8.3333%, 14.7733% { width: 3.953em; }
+  16.6667%, 23.1067% { width: 5.012em; }
+  25%, 31.44% { width: 2.879em; }
+  33.3333%, 39.7733% { width: 5.037em; }
+  41.6667%, 48.1067% { width: 4.973em; }
+  50%, 56.44% { width: 4.778em; }
+  58.3333%, 64.7733% { width: 6.235em; }
+  66.6667%, 73.1067% { width: 5.486em; }
+  75%, 81.44% { width: 5.513em; }
+  83.3333%, 89.7733% { width: 1.95em; }
+  91.6667%, 98.1067% { width: 3.782em; }
+  100% { width: 5.53em; }
+}
+.home-header-lines { z-index: 0; }
+.home-header-title .spanner {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: .2em;
+  width: auto;
+  height: 1.15em;
+  padding: 0;
+}
+.home-header-brand-logo {
+  display: block;
+  width: 2.5em;
+  height: 1em;
+  object-fit: contain;
+}
+.home-header-connector {
+  font: inherit;
+  font-size: .6em;
+  line-height: 1;
+}
+.home-header-strip-roller, .content-better-strip-roller { white-space: nowrap; }
+.home-services { z-index: 0; }
+.home-services-images { z-index: 0; }
+.home-services-title { flex-shrink: 0; }
+.client-brands { padding: 9rem 8%; background: var(--background-color-3); color: #101010; }
+.client-brands h2 { font-size: clamp(3rem, 5vw, 7rem); line-height: 1.15; text-transform: uppercase; margin-bottom: 5rem; }
+.client-brands-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+.client-brand { padding: 3rem 2rem; border: 1px solid #d8d5cf; border-radius: 1rem; text-align: center; }
+.client-brand img { width: 100%; height: 10rem; object-fit: contain; }
+.client-brand p { font-size: 1.6rem; margin-top: 2rem; }
+.home-services-list { min-width: 0; }
+.home-services-item-content:focus-within { background: var(--background-color-2); }
+.home-services-item-content:focus-within .home-services-item-link { opacity: 1; }
+.home-portfolio-list {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #747474 #1e1d22;
+  padding-bottom: 2rem;
+}
+.home-portfolio-item { scroll-snap-align: center; }
+.home-portfolio-item-number { bottom: 8rem; }
+.mobile-navigation { display: none; }
+
+/* Capo's wide wordmark uses the supplied logo with its empty padding trimmed. */
+.navbar-logo-link { width: 22rem; height: 6.4rem; }
+.navbar-logo, .footer-logo { width: 100%; height: 100%; object-fit: contain; }
+.footer-logo-link { width: 24rem; height: 7rem; }
+.footer-logo { filter: brightness(0) invert(1); }
+.home-header-background-logo-1,
+.home-header-background-logo-2 { opacity: .055; object-fit: contain; }
+.home-about-us-background-logo { opacity: .06; filter: brightness(0) invert(1); object-fit: contain; }
+@media (max-width: 1000px) {
+  .navbar-logo-link { width: 19rem; height: 5.5rem; }
+}
+@media (max-width: 400px) {
+  .navbar-logo-link { width: 16rem; height: 4.6rem; }
+}
+
+@media (max-width: 1500px) and (min-width: 1261px) {
+  .home-services { padding-left: 5%; padding-right: 5%; }
+  .home-services-title { width: 38%; }
+  .home-services-title-text { font-size: 7rem; line-height: 1.15; }
+  .home-services-image-1, .home-services-image-2 { width: 22rem; height: 35rem; }
+  .home-services-image-2 { left: 14rem; }
+  .home-services-list { padding-left: 4rem; }
+  .home-services-item-content { padding: 2.4rem; }
+  .home-services-item-title { font-size: 2.6rem; }
+  .home-services-item-description { font-size: 1.6rem; }
+}
+@media (max-width: 1260px) {
+  .home-services-title { position: relative; padding-top: 0; }
+  .home-services-item-description { font-size: 1.6rem; }
+}
+@media (max-width: 1000px) {
+  .mobile-navigation { display: block; }
+  .mobile-navigation summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1rem;
+    width: 5rem;
+  }
+  .mobile-navigation summary::-webkit-details-marker { display: none; }
+  .mobile-navigation summary img { display: block; width: 3rem; height: 3rem; }
+  .mobile-navigation-links {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    padding: 1rem 3rem 3rem;
+    background: var(--background-color-3);
+    box-shadow: 0 20px 20px #0002;
+  }
+  .mobile-navigation-links a {
+    display: block;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid #d4d4d4;
+    font-size: 2rem;
+    text-decoration: none;
+    color: #101010;
+  }
+  .home-about-us-description { min-width: 0; }
+  .home-about-us-background-logo { min-width: 0; max-width: 85%; right: 5%; }
+  .about-us-better-item-title { max-width: 100%; }
+  .about-us-better-item-description { font-size: 1.6rem; }
+  .about-us-statistics-image-clickhere-button { max-width: 25%; }
+}
+@media (max-width: 700px) {
+  .home-header { padding-top: 17rem; padding-bottom: 8rem; }
+  .home-header-title {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: .15em;
+    font-size: 8.5vw;
+    max-width: calc(100% - 3.2rem);
+    white-space: nowrap;
+  }
+  .home-header-title .spanner { width: auto; padding: 0; font: inherit; }
+  .home-header-keywords { text-align: left; }
+  .home-header-keyword { width: 100%; font: inherit; line-height: 1.15; }
+  .home-header-description { font-size: 1.8rem; line-height: 1.5; padding: 0 2rem; margin: 2rem 0 4rem; }
+  .home-header-cta-link-outline { align-items: center; padding: 1rem; }
+  .home-header-cta-link-text { position: static; padding: 0; font-size: 1.4rem; line-height: 1.2; }
+  .home-header-cta-link-spinning-star { margin: 0; width: 2rem; height: 2rem; }
+  .home-about-us-title { margin-left: 0; font-size: clamp(3rem, 7.5vw, 5rem); line-height: 1.2; }
+  .home-about-us-description { margin: 0 0 5rem; padding: 1rem 0 1rem 2rem; font-size: 1.6rem; }
+  .about-us-statistics-image { height: auto; padding: 0; width: 100%; }
+  .about-us-statistic-list { margin: 3rem 0 0; padding: 0; width: 100%; gap: 1.5rem; }
+  .about-us-statistic { margin: 0; width: auto; flex: 1; }
+  .about-us-statistic-value { font-size: 2.6rem; line-height: 1.4; }
+  .about-us-statistic-name { font-size: 1.2rem; line-height: 1.5; letter-spacing: .06em; }
+  .home-services { padding: 8rem 2rem 0; }
+  .home-services-title { width: 100%; }
+  .home-services-title-text { font-size: 4rem; line-height: 1.2; text-align: left; margin: 0 0 4rem; }
+  .home-services-images { margin: 0 auto; width: 32rem; max-width: 100%; height: 34rem; }
+  .home-services-image-1, .home-services-image-2 { width: 56%; height: 28rem; }
+  .home-services-image-1 { left: 0; }
+  .home-services-image-2 { left: auto; right: 0; }
+  .home-services-list { display: block; margin: 3rem 0 4rem; width: 100%; }
+  .home-services-item { margin: 0; }
+  .home-services-item-content { min-height: 0; padding: 3rem 1rem 5rem; }
+  .home-services-item:nth-child(odd) { border-right: 0; }
+  .home-services-item-content .home-services-item-link { width: 4.8rem; height: 4.8rem; right: 1rem; bottom: 1rem; opacity: 1; }
+  .home-services-item-link-icon { width: 2.4rem; height: 2.4rem; }
+  .home-services-item-description { max-width: none; padding-right: 3rem; }
+  .home-portfolio-title-text { flex-shrink: 1; font-size: clamp(2.8rem, 7vw, 4rem); line-height: 1.2; width: 100%; }
+  .home-portfolio-item-number { bottom: 7rem; }
+  .footer-content { width: 100%; }
+  .footer-text { font-size: clamp(2.5rem, 6vw, 4rem); }
+  .footer-contact-link { margin-left: 10%; }
+  .footer-copyright-text { text-align: center; line-height: 1.6; font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Capo newspaper artwork with a scalable cutout for the live HTML button. */
+.banner-clip-defs { position: absolute; overflow: hidden; pointer-events: none; }
+.home-header-cta { width: min(127.5rem, 90vw); }
+.home-header-cta-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1275 / 475;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  -webkit-clip-path: url(#capo-banner-clip);
+  clip-path: url(#capo-banner-clip);
+}
+.home-header-cta-link {
+  right: 0;
+  bottom: 1.5%;
+  width: 30%;
+  height: 40%;
+  padding: clamp(.5rem, .8vw, 1.2rem);
+  border-radius: clamp(2.5rem, 5vw, 7.8rem);
+  border-top-left-radius: clamp(2.5rem, 4.5vw, 6.7rem);
+}
+.home-header-cta-link-outline {
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: clamp(.8rem, 2vw, 3rem);
+  border-radius: inherit;
+}
+.home-header-cta-link-text {
+  position: static;
+  padding: 0;
+  font-size: clamp(1.2rem, 2.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.home-header-cta-link-outline > div:last-child { align-self: flex-start; }
+.home-header-cta-link-spinning-star {
+  display: block;
+  width: clamp(1.5rem, 2.2vw, 3rem);
+  height: clamp(1.5rem, 2.2vw, 3rem);
+  margin: 0;
+}
+.home-header-cta-link:hover { background-color: #242424; }
+@media (max-width: 500px) {
+  .home-header-cta { width: 95vw; }
+  .home-header-cta-link-outline { padding: .6rem 1rem; border-width: 1px; }
+  .home-header-cta-link-text { font-size: 1.2rem; }
+  .home-header-cta-link-spinning-star { width: 1.3rem; height: 1.3rem; }
+}

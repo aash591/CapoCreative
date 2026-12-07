@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "settings": {
+    "siteName": "Capo Creative Agency",
+    "description": "At Capo Creative Agency, we provide 360 degree advertising services to our clients.Our services include digital marketing, branding, social media management, PR services and more.We have experience working with businesses of all sizes and from various industries, including technology, healthcare, hospitality, travel, finance, and education.",
+    "intro": "Welcome to Capo Creative Agency, where we're not just another agency",
+    "about": "Welcome to Capo Creative Agency, where we're not just another agency - we're a team of passionate individuals who are driven to deliver outstanding results that create impactful and meaningful experiences for our clients and their audiences.",
+    "brandsHeading": "Brands we work with",
+    "logo": "assets/brand/capo-logo.png",
+    "wordmark": "assets/brand/capo-wordmark.png",
+    "heroImage": "assets/brand/capo-newspaper-banner.png",
+    "contactUrl": "https://thebetteragency.in/contact-us/",
+    "backgroundColor": "#f5f3ef"
+  },
+  "services": [
+    {
+      "id": "service-1",
+      "title": "Branding",
+      "image": "assets/icons/home-services/branding.svg",
+      "url": "#contact",
+      "description": "Logo design, brand messaging, brand strategy development, brand identity development, brand guidelines development."
+    },
+    {
+      "id": "service-2",
+      "title": "Campaign Planning and Execution",
+      "image": "assets/icons/home-services/campaign-planning-and-execution.svg",
+      "url": "#contact",
+      "description": "At our agency, we specialize in creating innovative campaigns that capture the attention of audiences and drive engagement."
+    },
+    {
+      "id": "service-3",
+      "title": "Digital Advertising",
+      "image": "assets/icons/home-services/digital-advertising.svg",
+      "url": "#contact",
+      "description": "Google Ads, Search Engine Marketing (SEM), Pay-Per-Click (PPC) advertising, display advertising, programmatic advertising, Video advertising, social media advertising, mobile advertising."
+    },
+    {
+      "id": "service-4",
+      "title": "Print Advertising",
+      "image": "assets/icons/home-services/print-advertising.svg",
+      "url": "#contact",
+      "description": "Magazine ads, newspaper ads, billboards, posters, flyers, brochures, product packaging design."
+    },
+    {
+      "id": "service-5",
+      "title": "Social Media Marketing",
+      "image": "assets/icons/home-services/social-media-marketing.svg",
+      "url": "#contact",
+      "description": "Social media strategy development, content creation, community management, influencer marketing, social media advertising."
+    },
+    {
+      "id": "service-6",
+      "title": "Content Marketing",
+      "image": "assets/icons/home-services/content-marketing.svg",
+      "url": "#contact",
+      "description": "Content strategy development, blog writing, video creation, podcasting, e-book creation, white paper creation, infographic creation."
+    },
+    {
+      "id": "service-7",
+      "title": "Search Engine Optimization (SEO)",
+      "image": "assets/icons/home-services/search-engine-optimization.svg",
+      "url": "#contact",
+      "description": "On-page optimization, off-page optimization, keyword research, local SEO, technical SEO."
+    },
+    {
+      "id": "service-8",
+      "title": "Public Relations (PR)",
+      "image": "assets/icons/home-services/public-relations.svg",
+      "url": "#contact",
+      "description": "Media relations, press release writing and distribution, crisis management, reputation management, event planning and management."
+    },
+    {
+      "id": "service-9",
+      "title": "Video Production",
+      "image": "assets/icons/home-services/video-production.svg",
+      "url": "#contact",
+      "description": "Script writing, storyboard creation, filming, editing, post-production, animation."
+    },
+    {
+      "id": "service-10",
+      "title": "Designing Creative Services",
+      "image": "assets/icons/home-services/designing-creative-services.svg",
+      "url": "#contact",
+      "description": "Graphic design, illustration, packaging design, brochure design, catalogue design, flyer design, banner design."
+    }
+  ],
+  "brands": []
+}
