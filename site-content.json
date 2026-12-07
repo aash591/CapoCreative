@@ -5,7 +5,7 @@
     "description": "At Capo Creative Agency, we provide 360 degree advertising services to our clients.Our services include digital marketing, branding, social media management, PR services and more.We have experience working with businesses of all sizes and from various industries, including technology, healthcare, hospitality, travel, finance, and education.",
     "intro": "Welcome to Capo Creative Agency, where we're not just another agency",
     "about": "Welcome to Capo Creative Agency, where we're not just another agency - we're a team of passionate individuals who are driven to deliver outstanding results that create impactful and meaningful experiences for our clients and their audiences.",
-    "brandsHeading": "Brands we work with",
+    "brandsHeading": "Our brand partners",
     "logo": "assets/brand/capo-logo.png",
     "wordmark": "assets/brand/capo-wordmark.png",
     "heroImage": "assets/brand/capo-newspaper-banner.png",
@@ -107,5 +107,96 @@
       "description": "Graphic design, illustration, packaging design, brochure design, catalogue design, flyer design, banner design."
     }
   ],
-  "brands": []
+  "brands": [
+    {
+      "id": "brand-wedsindia",
+      "name": "WedsIndia",
+      "image": "assets/workedwith/wedsindia.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-ajfan",
+      "name": "Ajfan",
+      "image": "assets/workedwith/ajfan.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-arippa-restaurant",
+      "name": "Arippa Restaurant",
+      "image": "assets/workedwith/arippa-restaurant.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-tea-talk",
+      "name": "Tea Talk",
+      "image": "assets/workedwith/tea-talk.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-trinity-eye-hospital",
+      "name": "Trinity Super Speciality Eye Hospital",
+      "image": "assets/workedwith/trinity-eye-hospital.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-peni-ice-candy",
+      "name": "Peni Ice Candy",
+      "image": "assets/workedwith/peni-ice-candy.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-soofi-mandi",
+      "name": "Soofi Mandi",
+      "image": "assets/workedwith/soofi-mandi.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-jazeera-paints",
+      "name": "Jazeera Paints",
+      "image": "assets/workedwith/jazeera-paints.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-shairan-cafe",
+      "name": "Shairan Cafe",
+      "image": "assets/workedwith/shairan-cafe.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-clayora-luxe",
+      "name": "Clayora Luxe",
+      "image": "assets/workedwith/clayora-luxe.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-clayora-ceramic-studio",
+      "name": "Clayora Ceramic Studio",
+      "image": "assets/workedwith/clayora-ceramic-studio.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-zain-events-caterers",
+      "name": "Zain Events & Caterers",
+      "image": "assets/workedwith/zain-events-caterers.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-apollo-stone-hub",
+      "name": "Apollo Stone Hub",
+      "image": "assets/workedwith/apollo-stone-hub.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-allsale-fashion",
+      "name": "Allsale Fashion",
+      "image": "assets/workedwith/allsale-fashion.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-royal-bakers-restaurant",
+      "name": "Royal Bakers & Restaurant",
+      "image": "assets/workedwith/royal-bakers-restaurant.jpeg",
+      "url": ""
+    }
+  ]
 }

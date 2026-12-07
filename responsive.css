@@ -92,12 +92,27 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .home-services { z-index: 0; }
 .home-services-images { z-index: 0; }
 .home-services-title { flex-shrink: 0; }
-.client-brands { padding: 9rem 8%; background: var(--background-color-3); color: #101010; }
-.client-brands h2 { font-size: clamp(3rem, 5vw, 7rem); line-height: 1.15; text-transform: uppercase; margin-bottom: 5rem; }
-.client-brands-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
-.client-brand { padding: 3rem 2rem; border: 1px solid #d8d5cf; border-radius: 1rem; text-align: center; }
-.client-brand img { width: 100%; height: 10rem; object-fit: contain; }
-.client-brand p { font-size: 1.6rem; margin-top: 2rem; }
+.client-brands { padding: clamp(6rem, 6vw, 10rem) 4.5%; background: #fff; color: #080808; }
+.client-brands-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; margin-bottom: 4.5rem; }
+.client-brands-eyebrow { font-size: 1.5rem; font-weight: 500; line-height: 1.5; margin-bottom: 1.5rem; }
+.client-brands h2 { font-size: clamp(3rem, 3.8vw, 5.6rem); font-weight: 550; line-height: 1.15; letter-spacing: -.05em; text-transform: none; margin: 0; }
+.client-brands-work { display: inline-flex; align-items: center; flex-shrink: 0; gap: 1.4rem; padding-bottom: .2rem; color: inherit; text-decoration: none; font-size: 1.4rem; font-weight: 500; }
+.client-brands-work > span { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid #ccc; border-radius: 50%; transition: background .2s; }
+.client-brands-work:hover > span { background: #eee; }
+.client-brands-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1.2rem, 1.2vw, 2rem); margin: 0; padding: 0; list-style: none; }
+.client-brand { position: relative; min-width: 0; aspect-ratio: 4 / 3; padding: clamp(.6rem, .65vw, 1.2rem); border: 1px solid #f5f5f5; border-radius: 1rem; background: #f9f9f9; overflow: hidden; }
+.client-brand-logo-wrap { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.client-brand-color-toggle { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.client-brand img { display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); mix-blend-mode: multiply; opacity: .85; transition: filter .25s, opacity .25s; }
+.client-brand-color-toggle:focus-visible + .client-brand-logo-wrap { outline: 2px solid #303030; outline-offset: 4px; border-radius: .4rem; }
+.client-brand-color-toggle:focus-visible + .client-brand-logo-wrap img, .client-brand:focus-within img { filter: grayscale(0); opacity: 1; }
+.client-brand-website { position: absolute; bottom: .6rem; left: 50%; transform: translateX(-50%); padding: .4rem .8rem; border-radius: 99px; background: #fff; color: #303030; font-size: 1.2rem; text-decoration: underline; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .client-brand:hover img { filter: grayscale(0); opacity: 1; } }
+@media (hover: none), (pointer: coarse) { .client-brand-color-toggle:checked + .client-brand-logo-wrap img { filter: grayscale(0); opacity: 1; } .client-brand:focus-within img { filter: grayscale(1); opacity: .85; } .client-brand-color-toggle:checked + .client-brand-logo-wrap img, .client-brand-color-toggle:focus-visible + .client-brand-logo-wrap img { filter: grayscale(0); opacity: 1; } }
+@media (max-width: 1280px) { .client-brands-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .client-brands-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .client-brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .client-brands-heading { align-items: flex-start; flex-direction: column; gap: 2rem; margin-bottom: 3rem; } }
+@media (max-width: 420px) { .client-brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .home-services-list { min-width: 0; }
 .home-services-item-content:focus-within { background: var(--background-color-2); }
 .home-services-item-content:focus-within .home-services-item-link { opacity: 1; }
