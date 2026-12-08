@@ -1,0 +1,19 @@
+{
+  "name": "capo-creative",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capo website and Git-backed publishing dashboard",
+  "type": "module",
+  "scripts": {
+    "dev": "node admin/server/dev.mjs",
+    "start": "node admin/server/dev.mjs",
+    "serve": "node admin/server/dev.mjs",
+    "build": "node admin/scripts/build.mjs --all",
+    "build:admin": "node admin/scripts/build.mjs --admin",
+    "export": "node admin/scripts/build.mjs --site",
+    "test": "node --test admin/tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

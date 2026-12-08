@@ -1,0 +1,13 @@
+{
+  "name": "capo-admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/dev.mjs",
+    "start": "node server/dev.mjs",
+    "build": "node scripts/build.mjs --admin",
+    "export": "node scripts/build.mjs --site",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=20.12" }
+}
