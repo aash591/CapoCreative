@@ -349,7 +349,15 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .home-header-cta-link:hover { background-color: #242424; }
 
 /* Static, keyboard-accessible WhatsApp welcome panel. */
-.chat-widget { position: fixed; right: 2rem; bottom: 2rem; width: 6.4rem; z-index: 10000; }
+.chat-widget {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  width: 6.4rem;
+  z-index: 10000;
+  user-select: none;
+  -webkit-user-select: none;
+}
 .chat-widget > summary {
   display: grid;
   place-items: center;
@@ -363,14 +371,25 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   box-shadow: 0 8px 24px #0004, inset 0 2px 4px #ffffff20, 0 0 0 4px #ffffff0d;
   list-style: none;
   cursor: pointer;
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1), box-shadow .26s cubic-bezier(.22, 1, .36, 1);
 }
+.chat-widget > summary:hover { transform: scale(1.06); }
+.chat-widget > summary:active { transform: scale(.94); }
 .chat-widget > summary::-webkit-details-marker { display: none; }
 .chat-widget > summary:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
-.chat-widget .chat-close-icon,
-.chat-widget[open]:not([data-chat-ready]) .chat-open-icon,
-.chat-widget[data-chat-ready].is-open .chat-open-icon { display: none; }
-.chat-widget[open]:not([data-chat-ready]) .chat-close-icon,
-.chat-widget[data-chat-ready].is-open .chat-close-icon { display: block; }
+.chat-widget:not([data-chat-ready]) .chat-close-icon,
+.chat-widget[open]:not([data-chat-ready]) .chat-open-icon { display: none; }
+.chat-widget[open]:not([data-chat-ready]) .chat-close-icon { display: block; }
+.chat-widget[data-chat-ready] .chat-open-icon,
+.chat-widget[data-chat-ready] .chat-close-icon {
+  display: block;
+  grid-area: 1 / 1;
+  pointer-events: none;
+  transition: opacity .26s cubic-bezier(.22, 1, .36, 1), transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+.chat-widget[data-chat-ready] .chat-close-icon { opacity: 0; transform: rotate(-90deg) scale(.5); }
+.chat-widget[data-chat-ready].is-open .chat-open-icon { opacity: 0; transform: rotate(90deg) scale(.5); }
+.chat-widget[data-chat-ready].is-open .chat-close-icon { opacity: 1; transform: rotate(0deg) scale(1); }
 .chat-widget:not([open]) .chat-widget-panel { display: none; }
 .chat-widget[data-chat-ready] .chat-widget-panel {
   opacity: 0;
@@ -385,9 +404,9 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   pointer-events: auto;
 }
 @media (max-width: 700px) {
-  .chat-widget:not([data-chat-ready]) .chat-widget-panel,
-  .chat-widget:not([data-chat-ready]) .chat-close-icon { display: none; }
-  .chat-widget:not([data-chat-ready]) .chat-open-icon { display: block; }
+  .chat-widget[open]:not([data-chat-ready]) .chat-widget-panel,
+  .chat-widget[open]:not([data-chat-ready]) .chat-close-icon { display: none; }
+  .chat-widget[open]:not([data-chat-ready]) .chat-open-icon { display: block; }
 }
 .chat-widget-panel {
   position: absolute;
