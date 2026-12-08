@@ -244,15 +244,15 @@
       "url": ""
     },
     {
-      "id": "brand-aeon-digital-hub",
-      "name": "Aeon Digital Hub",
-      "image": "assets/workedwith/aeon-digital-hub.jpeg",
-      "url": ""
-    },
-    {
       "id": "brand-the-chocolate-drop",
       "name": "The Chocolate Drop",
       "image": "assets/workedwith/the-chocolate-drop.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-aeon-digital-hub",
+      "name": "Aeon Digital Hub",
+      "image": "assets/workedwith/aeon-digital-hub.jpeg",
       "url": ""
     }
   ]
