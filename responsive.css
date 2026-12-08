@@ -31,13 +31,15 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   line-height: 1.15;
   padding-left: 0;
   flex-wrap: nowrap;
-  gap: .15em;
+  align-items: center;
+  gap: .22em;
 }
 .home-header-title-wrapper { width: 100%; padding-inline: 8%; justify-content: flex-start; }
 .home-header-title { width: max-content; max-width: 100%; margin-inline: 0; padding-inline: 0; justify-content: flex-start; }
 .home-header-keywords {
-  width: 6.35em;
-  flex-shrink: 0;
+  width: auto;
+  flex: 0 1 auto;
+  min-width: 0;
   text-align: left;
   height: 1.15em;
   margin: 0;
@@ -45,7 +47,9 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   overflow: hidden;
 }
 .home-header-keyword {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: .22em;
   flex: 0 0 1.15em;
   width: 100%;
   height: 1.15em;
@@ -85,8 +89,7 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .home-header-brand-name { font: inherit; line-height: inherit; }
 .home-header-connector {
   font: inherit;
-  font-size: .6em;
-  line-height: 1;
+  line-height: inherit;
 }
 .home-header-strip-roller, .content-better-strip-roller { white-space: nowrap; }
 .home-services { z-index: 0; }
@@ -147,8 +150,6 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .footer-links > .footer-logo-link { grid-column: 2; }
 .footer-links > .footer-copyright-text { grid-column: 3; }
 .footer-logo { filter: brightness(0) invert(1); }
-.home-header-background-logo-1,
-.home-header-background-logo-2 { opacity: .055; object-fit: contain; }
 .home-about-us-background-logo { opacity: .06; filter: brightness(0) invert(1); object-fit: contain; }
 @media (max-width: 1000px) {
   .navbar-logo-link { width: 19rem; height: 5.5rem; }
@@ -213,8 +214,8 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
     flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-start;
-    gap: .15em;
-    font-size: 8.5vw;
+    gap: .22em;
+    font-size: 8.2vw;
     max-width: 100%;
     white-space: nowrap;
   }

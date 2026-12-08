@@ -109,15 +109,15 @@
   ],
   "brands": [
     {
-      "id": "brand-wedsindia",
-      "name": "WedsIndia",
-      "image": "assets/workedwith/wedsindia.jpeg",
-      "url": ""
-    },
-    {
       "id": "brand-ajfan",
       "name": "Ajfan",
       "image": "assets/workedwith/ajfan.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-wedsindia",
+      "name": "WedsIndia",
+      "image": "assets/workedwith/wedsindia.jpeg",
       "url": ""
     },
     {
@@ -196,6 +196,60 @@
       "id": "brand-royal-bakers-restaurant",
       "name": "Royal Bakers & Restaurant",
       "image": "assets/workedwith/royal-bakers-restaurant.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-lavender-makeover-studio",
+      "name": "Lavender Makeover Studio",
+      "image": "assets/workedwith/lavender-makeover-studio.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-raha",
+      "name": "Raha",
+      "image": "assets/workedwith/raha.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-afakh",
+      "name": "AFAKH",
+      "image": "assets/workedwith/afakh.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-al-badri-real-estate",
+      "name": "Al Badri Real Estate",
+      "image": "assets/workedwith/al-badri-real-estate.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-dgymbook",
+      "name": "DGymBook",
+      "image": "assets/workedwith/dgymbook.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-gro-football-academy",
+      "name": "GRO Football Academy",
+      "image": "assets/workedwith/gro-football-academy.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-farsi-arabic-cafe",
+      "name": "Farsi Arabic Cafe",
+      "image": "assets/workedwith/farsi-arabic-cafe.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-aeon-digital-hub",
+      "name": "Aeon Digital Hub",
+      "image": "assets/workedwith/aeon-digital-hub.jpeg",
+      "url": ""
+    },
+    {
+      "id": "brand-the-chocolate-drop",
+      "name": "The Chocolate Drop",
+      "image": "assets/workedwith/the-chocolate-drop.jpeg",
       "url": ""
     }
   ]
