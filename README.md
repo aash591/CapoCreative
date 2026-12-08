@@ -32,6 +32,8 @@ Connect both Pages projects to `capoaash/capo`, branch `main`, with framework pr
 
 Set `NODE_VERSION=22` on the admin project. Its build includes the Pages Worker backend.
 
+Alternatively, deploy the admin as the Worker named `capoadmin`: root `admin`, build `npm run build`, deploy `npx wrangler deploy`, watch paths `admin/*`. The included `admin/wrangler.jsonc` configures the entry point and ASSETS binding. Set the variables and secrets below under **Runtime variables and secrets**; build variables alone do not provide runtime credentials. Worker routing runs before assets to block direct access to the private publication bundle.
+
 Add these variables to the **admin project**:
 
 ```env

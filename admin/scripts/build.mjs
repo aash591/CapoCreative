@@ -40,7 +40,7 @@ if(['--admin','--all'].includes(mode)) {
   await write(output,'_capo/manifest.json',JSON.stringify(manifest));
   await write(output,'_capo/editor/template.html',await readFile(path.join(adminRoot,'site/templates/home.html')));
   await write(output,'_capo/editor/content.json',await readFile(path.join(adminRoot,'site/content/site.json')));
-  for(const name of ['_headers','_routes.json'])await cp(path.join(adminRoot,'cloudflare',name),path.join(output,name));
+  for(const name of ['_headers','_routes.json','.assetsignore'])await cp(path.join(adminRoot,'cloudflare',name),path.join(output,name));
   const modules=await Promise.all(['server/content.mjs','server/publish.mjs','server/admin-api.mjs','cloudflare/worker.mjs'].map(async file=>(await readFile(path.join(adminRoot,file),'utf8')).replace(/^import[^\n]+\n/gm,'')));
   if(modules.some(text=>/^import\s/m.test(text)))throw new Error('Worker modules need bundling for new imports.');
   await write(output,'_worker.js',modules.join('\n\n'));
