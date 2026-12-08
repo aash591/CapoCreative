@@ -3,6 +3,15 @@
   "name": "capoadmin",
   "main": "dist/_worker.js",
   "compatibility_date": "2026-12-08",
+  // Optional: create a D1 database, replace its ID, then uncomment this binding.
+  // Apply migrations before deploying with the binding enabled. No database is
+  // required for the default deployment. See README.md for Pages setup too.
+  // "d1_databases": [{
+  //   "binding": "ADMIN_SESSIONS",
+  //   "database_name": "capo-admin-sessions",
+  //   "database_id": "REPLACE_WITH_YOUR_DATABASE_ID",
+  //   "migrations_dir": "migrations"
+  // }],
   "vars": {
     "GITHUB_BRANCH": "main",
     "GITHUB_OWNER": "capoaash",

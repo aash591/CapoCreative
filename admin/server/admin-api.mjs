@@ -1,5 +1,6 @@
 import { escapeHTML, renderSite, validateContent } from './content.mjs';
 import { publishAction } from './publish.mjs';
+import { sessionStoreFor } from './sessions.mjs';
 
 class APIError extends Error {
   constructor(message, status = 400) { super(message); this.status = status; }
@@ -67,23 +68,34 @@ export async function handleAdmin(request, env, options) {
       try { return JSON.parse(new TextDecoder().decode(bytes)); } catch { throw new APIError('Invalid JSON.'); }
     };
     const localWithoutPassword = local && !env.ADMIN_PASSWORD;
+    const sessions = options.sessionStore || sessionStoreFor(env, local);
+    const sessionMode = sessions ? 'stored' : 'stateless';
+    let sessionId;
     let authenticated = localWithoutPassword;
     if (!authenticated) {
       const token = request.headers.get('Cookie')?.split(';').map(part => part.trim()).find(part => part.startsWith(cookieName+'='))?.slice(cookieName.length+1) || '';
-      const [expiry, nonce, digest] = token.split('.');
-      if (/^\d+$/.test(expiry || '') && Number(expiry) > Date.now() && nonce && digest) {
-        authenticated = await constantEqual(digest, await signature(`${expiry}.${nonce}`, env.ADMIN_SESSION_SECRET || env.ADMIN_PASSWORD));
+      const [expiry, nonce, digest, extra] = token.split('.');
+      if (/^\d{13}$/.test(expiry || '') && Number(expiry) > Date.now() && /^[a-f0-9-]{36}$/.test(nonce || '') && /^[a-f0-9]{64}$/.test(digest || '') && !extra) {
+        const valid = await constantEqual(digest, await signature(`${expiry}.${nonce}.${env.ADMIN_PASSWORD}.${sessionMode}`, env.ADMIN_SESSION_SECRET || env.ADMIN_PASSWORD));
+        authenticated = valid && (!sessions || await sessions.has(nonce, Number(expiry)));
+        if (authenticated) sessionId = nonce;
       }
     }
-    if (action === 'session' && request.method === 'GET') return json({ authenticated, local, publishReady: configured, repository: `${env.GITHUB_OWNER || 'aash591'}/${env.GITHUB_REPO || 'CapoCreative'}`, branch, publicSiteUrl: env.PUBLIC_SITE_URL || (local ? `http://localhost:${env.SITE_PORT || env.PORT || 3000}` : '') });
+    if (action === 'session' && request.method === 'GET') return json({ authenticated, local, sessionRevocationAvailable: Boolean(sessions), publishReady: configured, repository: `${env.GITHUB_OWNER || 'aash591'}/${env.GITHUB_REPO || 'CapoCreative'}`, branch, publicSiteUrl: env.PUBLIC_SITE_URL || (local ? `http://localhost:${env.SITE_PORT || env.PORT || 3000}` : '') });
     if (action === 'login' && request.method === 'POST') {
       const { password } = await readJSON();
       if (!localWithoutPassword && (typeof password !== 'string' || !(await constantEqual(password, env.ADMIN_PASSWORD)))) throw new APIError('Incorrect password.', 401);
-      const value = `${Date.now()+8*60*60*1000}.${crypto.randomUUID()}`;
-      return json({ authenticated: true },200, { 'Set-Cookie': cookie(`${value}.${await signature(value, env.ADMIN_SESSION_SECRET || env.ADMIN_PASSWORD || 'local-development')}`, 28800) });
+      const expires = Date.now()+8*60*60*1000;
+      const nonce = crypto.randomUUID();
+      const value = `${expires}.${nonce}`;
+      if (sessions) await sessions.create(nonce, expires);
+      return json({ authenticated: true },200, { 'Set-Cookie': cookie(`${value}.${await signature(`${value}.${env.ADMIN_PASSWORD}.${sessionMode}`, env.ADMIN_SESSION_SECRET || env.ADMIN_PASSWORD || 'local-development')}`, 28800) });
     }
     if (!authenticated) throw new APIError('Please sign in.', 401);
-    if (action === 'logout' && request.method === 'POST') return json({ authenticated: false },200, { 'Set-Cookie': cookie('',0) });
+    if (action === 'logout' && request.method === 'POST') {
+      if (sessions && sessionId) await sessions.revoke(sessionId);
+      return json({ authenticated: false },200, { 'Set-Cookie': cookie('',0) });
+    }
     if (action === 'content' && request.method === 'GET') {
       let data, revision = null, warning;
       if (configured) {

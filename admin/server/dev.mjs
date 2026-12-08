@@ -7,6 +7,7 @@ import { handleAdmin } from './admin-api.mjs';
 import { createPublicationSource } from './publication-source.mjs';
 import { renderSite, renderSEOFiles } from './content.mjs';
 import { backupEditedPreview } from './local-backup.mjs';
+import { adminSecurityHeaders } from './security.mjs';
 
 const adminProjectRoot=await realpath(fileURLToPath(new URL('../',import.meta.url)));
 const root=path.dirname(adminProjectRoot);
@@ -45,6 +46,7 @@ const updateLocalPreview=(data,html)=>{
   return localPreviewQueue;
 };
 function createServer(isAdmin){return http.createServer(async(req,res)=>{
+  if(isAdmin)for(const [name,value] of Object.entries(adminSecurityHeaders))res.setHeader(name,value);
   try{
     const host=req.headers.host||'';
     if(!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)){res.writeHead(403).end('Local preview only');return;}

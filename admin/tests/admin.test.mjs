@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { handleAdmin } from '../server/admin-api.mjs';
+import { handleAdmin as handleAdminRequest } from '../server/admin-api.mjs';
+import { createMemorySessionStore } from '../server/sessions.mjs';
 import { renderSite, validateContent, prepareUploads } from '../server/content.mjs';
 
 const seed = JSON.parse(await readFile(new URL('../site/content/site.json',import.meta.url),'utf8'));
@@ -12,6 +13,8 @@ const origin = 'https://capo.example';
 const head = 'a'.repeat(40), next = 'b'.repeat(40);
 const asset = async file => file.includes('site.json') ? JSON.stringify(seed) : template;
 const env = { ADMIN_PASSWORD:'a-test-password', ADMIN_SESSION_SECRET:'a-secure-test-key-that-is-at-least-32-characters' };
+const sessionStore = createMemorySessionStore();
+const handleAdmin = (request, env, options) => handleAdminRequest(request, env, { sessionStore, ...options });
 function request(action,body,cookie) {
   return new Request(`${origin}/api/admin/${action}`,{
     method:body===undefined?'GET':'POST',headers:{Origin:origin,...(body===undefined?{}:{'Content-Type':'application/json'}),...(cookie?{Cookie:cookie}:{})},
@@ -81,6 +84,24 @@ test('session cookie authenticates requests and logout clears it',async()=>{
   assert.equal((await handleAdmin(request('content',undefined,cookie),env,{asset})).status,200);
   assert.equal((await handleAdmin(request('content',undefined,cookie+'tampered'),env,{asset})).status,401);
   const logout=await handleAdmin(request('logout',{},cookie),env,{asset});assert.match(logout.headers.get('set-cookie'),/Max-Age=0/);
+  assert.equal((await handleAdmin(request('content',undefined,cookie),env,{asset})).status,401);
+});
+
+test('password changes invalidate existing sessions and logout preserves other sessions', async () => {
+  const first = await signIn(), second = await signIn();
+  assert.equal((await handleAdmin(request('content',undefined,first),{...env,ADMIN_PASSWORD:'changed-password'},{asset})).status,401);
+  await handleAdmin(request('logout',{},first),env,{asset});
+  assert.equal((await handleAdmin(request('content',undefined,second),env,{asset})).status,200);
+});
+
+test('production sign-in works without optional storage and reports that revocation is unavailable', async () => {
+  const response = await handleAdminRequest(request('login',{password:env.ADMIN_PASSWORD}),env,{asset});
+  assert.equal(response.status,200);
+  const cookie = response.headers.get('set-cookie').split(';')[0];
+  await handleAdminRequest(request('logout',{},cookie),env,{asset});
+  const session = await (await handleAdminRequest(request('session',undefined,cookie),env,{asset})).json();
+  assert.equal(session.authenticated,true);
+  assert.equal(session.sessionRevocationAvailable,false);
 });
 test('cross-origin publish requests are rejected before writes',async()=>{
   const r=new Request(`${origin}/api/admin/publish`,{method:'POST',headers:{Origin:'https://attacker.example','Content-Type':'application/json'},body:'{}'});

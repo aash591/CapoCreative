@@ -47,9 +47,48 @@ Add `GITHUB_TOKEN`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET` as secrets. Res
 
 Never commit `.env`, credentials, `admin/dist/`, or local backups.
 
+### Optional server-side logout revocation
+
+The default deployment needs no database or payment setup. Its signed cookies
+expire after eight hours; logout clears the browser cookie, but a copied cookie
+remains usable until expiry. Changing `ADMIN_PASSWORD` or `ADMIN_SESSION_SECRET`
+invalidates existing cookies. This security update also requires existing users
+to sign in again.
+
+For server-side logout revocation, optionally bind a Cloudflare D1 database as
+`ADMIN_SESSIONS`. Only enable this if your account and billing requirements suit
+you; it is not required to run the dashboard.
+
+1. Create a D1 database named `capo-admin-sessions`.
+2. From `admin/`, apply the schema with
+   `npx wrangler d1 execute capo-admin-sessions --remote --file=migrations/0001_admin_sessions.sql`.
+3. For Pages, add a D1 binding named `ADMIN_SESSIONS` in the admin project's
+   runtime bindings. For Workers, uncomment `d1_databases` in
+   `admin/wrangler.jsonc` and replace the database ID.
+4. Redeploy the admin. Users must sign in again when storage is enabled.
+
+With the binding enabled, authenticated requests check the session in D1 and
+logout deletes it before reporting success. Storage errors reject authenticated
+requests; they never fall back to accepting cookies without revocation checks.
+Expired records are cleaned up on sign-in. Changing between stored and
+cookie-only sessions invalidates existing cookies. Use separate databases for
+production and previews. Local development uses memory and needs no D1 setup;
+restarting the local server invalidates its sessions.
+
+Browser security headers cover all admin entry points, including `/` and
+`/index.html`, through both static hosting rules and Worker responses. The CSP
+allows the sandboxed preview, HTTPS images, and uploaded image previews while
+restricting scripts to this admin origin.
+
 ## Editing and publishing
 
 Use the dashboard for services, brands, social links, and SEO. Drafts stay in your browser until published.
+
+Use **Reset changes** next to Preview draft to discard all unpublished edits and
+restore the latest published content. Confirming also clears this device's saved
+draft and restores the local preview. Before the first publication, reset restores
+the bundled starting content. After publishing, reset restores that published
+version (or a newer version published by another editor).
 
 **Publish** commits static files into `capocreative/`. A full export replaces that folder, removes obsolete files inside it, and preserves `admin/` and all other repository files. Cloudflare then deploys the website commit. Git history is preserved.
 

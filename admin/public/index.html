@@ -39,7 +39,7 @@
       <header class="toolbar">
         <div><p class="eyebrow">Capo / Content</p><p id="draft-status" class="muted" role="status">Loading content…</p></div>
         <div class="publish-controls">
-          <div class="actions"><button id="preview">Preview draft</button><button id="publish" class="primary">Publish to GitHub</button></div>
+          <div class="actions"><button id="reset-changes" disabled>Reset changes</button><button id="preview">Preview draft</button><button id="publish" class="primary">Publish to GitHub</button></div>
           <label class="publish-choice"><input id="full-site" type="checkbox" checked> Replace capocreative/ with a fresh static export</label>
         </div>
       </header>
@@ -78,7 +78,7 @@
             </fieldset>
           </form>
         </section>
-        <footer class="workspace-footer"><p>Drafts stay on this device until you publish.</p><div class="actions"><button id="export" class="quiet">Export draft</button><button id="reload" class="quiet">Reload published content</button></div></footer>
+        <footer class="workspace-footer"><p>Drafts stay on this device until you publish. Reset changes to discard unpublished edits.</p><div class="actions"><button id="export" class="quiet">Export draft</button></div></footer>
       </div>
     </main>
   </div>

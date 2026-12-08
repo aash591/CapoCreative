@@ -49,6 +49,7 @@ function setBusy(value, label = 'Publishing…') {
   busy = value;
   $('#publish').disabled = value || !session.publishReady;
   $('#preview').disabled = value;
+  $('#reset-changes').disabled = value || !state;
   $('#publish').textContent = value ? label : 'Publish to GitHub';
   $('.workspace').inert = value;
   $('.sidebar').inert = value;
@@ -257,9 +258,37 @@ $('#publish').addEventListener('click',async()=>{
   }catch(error){notice(error.message,'error');}
   finally{setBusy(false);}
 });
-$('#reload').addEventListener('click',async()=>{
-  if(!confirm('Discard this device’s draft and reload the latest published content?'))return;
-  try{await load({discard:true});notice('Loaded the latest published content.');}catch(error){notice(error.message,'error');}
+$('#reset-changes').addEventListener('click',async()=>{
+  if(busy || !state)return;
+  if(!confirm('Reset all unpublished changes? This restores the latest published content and removes the saved draft from this device.'))return;
+  setBusy(true,'Resetting…');
+  clearTimeout(saveTimer);
+  clearTimeout(localPreviewTimer);
+  ++localPreviewVersion;
+  try{
+    // Drain earlier saves/previews before restoring, so a pending edit cannot
+    // overwrite the reset or recreate the discarded draft afterwards.
+    await draftQueue.catch(()=>{});
+    await localPreviewQueue.catch(()=>{});
+    const published=await api('content');
+    const restored=validateContent(published.data);
+    if(session.local)await api('local-preview',{data:restored});
+    await draftStore('delete');
+    state=restored;revision=published.revision;
+    session.publishReady=published.publishReady;
+    requiresFullPublish=published.requiresFullPublish===true;
+    if(requiresFullPublish)$('#full-site').checked=true;
+    publishedWhatsApp=whatsappFingerprint(state.settings.socialLinks?.whatsapp);
+    editing=undefined;
+    $('#preview-frame').srcdoc='';
+    renderLists();renderSettings();
+    $('#draft-status').textContent='Changes reset';
+    notice(published.revision ? 'Unpublished changes reset. Restored the latest published content.' : 'Unpublished changes reset. Restored the starting content.','success');
+  }catch(error){
+    // Keep the current edits recoverable if fetching or restoring fails.
+    changed();
+    notice(`Could not reset changes: ${error.message}`,'error');
+  }finally{setBusy(false);}
 });
 $('#export').addEventListener('click',()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify({data:state,revision},null,2)],{type:'application/json'}));

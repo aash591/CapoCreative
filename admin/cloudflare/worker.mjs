@@ -1,7 +1,13 @@
 import { handleAdmin } from '../server/admin-api.mjs';
+import { secureAdminResponse } from '../server/security.mjs';
 
 export default {
-  fetch(request, env) {
+  async fetch(request, env) {
+    return secureAdminResponse(await serveAdmin(request, env));
+  },
+};
+
+async function serveAdmin(request, env) {
     const pathname = new URL(request.url).pathname;
     if (pathname.startsWith('/_capo')) return new Response('Not found', {status:404});
     if (!pathname.startsWith('/api/admin/')) return env.ASSETS.fetch(request);
@@ -28,5 +34,4 @@ export default {
         return response.text();
       },
     });
-  },
-};
+}

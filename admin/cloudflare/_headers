@@ -1,10 +1,11 @@
 /*
   X-Robots-Tag: noindex, nofollow
-/admin/*
   Cache-Control: no-store
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
-  Referrer-Policy: same-origin
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self' about:; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'
 /content/*
   Cache-Control: no-cache
 /assets/uploads/*

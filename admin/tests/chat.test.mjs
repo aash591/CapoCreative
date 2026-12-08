@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {renderSite,validateContent,normalizeWhatsAppNumber} from '../server/content.mjs';
 import {handleAdmin} from '../server/admin-api.mjs';
+import {createMemorySessionStore} from '../server/sessions.mjs';
 
 const seed=JSON.parse(await readFile(new URL('../site/content/site.json',import.meta.url),'utf8'));
 const template=await readFile(new URL('../site/templates/home.html',import.meta.url),'utf8');
@@ -101,10 +102,11 @@ test('local drafts update the static localhost preview without publishing to Git
 test('local-preview endpoint cannot mutate a deployed public site',async()=>{
   const origin='https://admin.example',env={ADMIN_PASSWORD:'test-password',ADMIN_SESSION_SECRET:'a-long-test-session-secret-at-least-32-characters'};
   const req=(action,body,cookie)=>new Request(origin+'/api/admin/'+action,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...(cookie?{Cookie:cookie}:{})},body:JSON.stringify(body)});
-  const login=await handleAdmin(req('login',{password:env.ADMIN_PASSWORD}),env,{asset:async()=>template});
+  const sessionStore=createMemorySessionStore();
+  const login=await handleAdmin(req('login',{password:env.ADMIN_PASSWORD}),env,{sessionStore,asset:async()=>template});
   const cookie=login.headers.get('set-cookie').split(';')[0];
   let wrote=false;
-  const response=await handleAdmin(req('local-preview',{data:configured()},cookie),env,{asset:async()=>template,onLocalPreview:async()=>{wrote=true;}});
+  const response=await handleAdmin(req('local-preview',{data:configured()},cookie),env,{sessionStore,asset:async()=>template,onLocalPreview:async()=>{wrote=true;}});
   assert.equal(response.status,404);assert.equal(wrote,false);
 });
 
