@@ -3,6 +3,12 @@
   "name": "capoadmin",
   "main": "dist/_worker.js",
   "compatibility_date": "2026-12-08",
+  "vars": {
+    "GITHUB_BRANCH": "main",
+    "GITHUB_OWNER": "capoaash",
+    "GITHUB_REPO": "capo",
+    "PUBLIC_SITE_URL": "https://capocreative.in"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
