@@ -9,7 +9,7 @@
     "logo": "assets/brand/capo-logo.png",
     "wordmark": "assets/brand/capo-wordmark.png",
     "heroImage": "assets/brand/capo-newspaper-banner.png",
-    "contactUrl": "https://wa.me/919605388716",
+    "contactUrl": "https://wa.me/919605388716?text=Hi%20Capo%20Creative%20Agency%2C%20I%20would%20like%20to%20discuss%20a%20project.",
     "backgroundColor": "#f5f3ef",
     "socialLinks": {
       "instagram": {
@@ -30,7 +30,7 @@
       },
       "whatsapp": {
         "number": "919605388716",
-        "url": "https://wa.me/919605388716",
+        "url": "https://wa.me/919605388716?text=Hi%20Capo%20Creative%20Agency%2C%20I%20would%20like%20to%20discuss%20a%20project.",
         "enabled": true
       }
     }
